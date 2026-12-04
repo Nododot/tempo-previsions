@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prévisions EDF Tempo — 10 jours</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bleu: #2563eb;
+      --bleu-bg: #eff6ff;
+      --blanc: #475569;
+      --blanc-bg: #f1f5f9;
+      --rouge: #dc2626;
+      --rouge-bg: #fef2f2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 2rem 1rem 4rem;
+      line-height: 1.45;
+    }
+    .container { max-width: 1020px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+    .updated { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+    .stats { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    .pill.bleu { color: var(--bleu); background: var(--bleu-bg); border-color: #bfdbfe; }
+    .pill.blanc { color: var(--blanc); background: var(--blanc-bg); border-color: #cbd5e1; }
+    .pill.rouge { color: var(--rouge); background: var(--rouge-bg); border-color: #fecaca; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -10px rgba(15,23,42,0.12); }
+    .card.bleu { border-top: 5px solid var(--bleu); }
+    .card.blanc { border-top: 5px solid #94a3b8; }
+    .card.rouge { border-top: 5px solid var(--rouge); }
+
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+    .day-name { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .badge.official { background: #0f172a; color: #ffffff; }
+    .date-label { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.9rem; }
+    .color-row { display: flex; justify-content: space-between; align-items: baseline; }
+    .color-name { font-size: 1.15rem; font-weight: 700; text-transform: capitalize; }
+    .color-name.bleu { color: var(--bleu); }
+    .color-name.blanc { color: var(--blanc); }
+    .color-name.rouge { color: var(--rouge); }
+    .score { font-size: 0.95rem; font-weight: 600; color: var(--muted); }
+
+    /* Infobulle flottante */
+    .tooltip {
+      position: fixed;
+      z-index: 100;
+      width: 290px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.35);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .tooltip.visible { opacity: 1; transform: translateY(0); }
+    .tt-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; font-size: 0.85rem; }
+    .tt-temp { font-weight: 700; color: #38bdf8; }
+    .bar-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; font-size: 0.8rem; }
+    .bar-label { width: 46px; color: #cbd5e1; }
+    .bar-track { flex: 1; height: 7px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .bar-fill.bleu { background: #3b82f6; }
+    .bar-fill.blanc { background: #cbd5e1; }
+    .bar-fill.rouge { background: #ef4444; }
+    .bar-val { width: 34px; text-align: right; font-weight: 600; }
+    .tt-reason {
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid #1e293b;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+    .error { background: var(--rouge-bg); color: var(--rouge); padding: 1rem; border-radius: 10px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Prévisions EDF Tempo</h1>
+        <div class="updated" id="updated">Chargement des prévisions…</div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </header>
+    <main class="grid" id="grid"></main>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <script>
+    const grid = document.getElementById('grid');
+    const tooltip = document.getElementById('tooltip');
+    const updatedEl = document.getElementById('updated');
+    const statsEl = document.getElementById('stats');
+
+    const fmtDay = new Intl.DateTimeFormat('fr-FR', { weekday: 'short' });
+    const fmtDate = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' });
+    const fmtUpdated = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short' });
+
+    function showTooltip(day, event) {
+      tooltip.innerHTML = `
+        <div class="tt-header">
+          <strong>${fmtDay.format(new Date(day.date + 'T12:00:00'))} ${fmtDate.format(new Date(day.date + 'T12:00:00'))}</strong>
+          <span class="tt-temp">${day.tempMean} °C (${day.tempMin}° / ${day.tempMax}°)</span>
+        </div>
+        ${['bleu', 'blanc', 'rouge'].map(c => `
+          <div class="bar-row">
+            <span class="bar-label">${c.charAt(0).toUpperCase() + c.slice(1)}</span>
+            <div class="bar-track"><div class="bar-fill ${c}" style="width:${day.probs[c]}%"></div></div>
+            <span class="bar-val">${day.probs[c]}%</span>
+          </div>
+        `).join('')}
+        <div class="tt-reason">${day.reason}</div>
+      `;
+
+      const pad = 16;
+      const rect = event.currentTarget.getBoundingClientRect();
+      let left = rect.left + rect.width / 2 - 145;
+      let top = rect.bottom + 10;
+
+      if (left < pad) left = pad;
+      if (left + 290 > window.innerWidth - pad) left = window.innerWidth - 290 - pad;
+      if (top + 190 > window.innerHeight) top = rect.top - 185;
+
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${Math.max(pad, top)}px`;
+      tooltip.classList.add('visible');
+    }
+
+    function hideTooltip() {
+      tooltip.classList.remove('visible');
+    }
+
+    async function init() {
+      try {
+        const res = await fetch(`./forecast.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error('Fichier forecast.json introuvable.');
+        const data = await res.json();
+
+        updatedEl.textContent = `Actualisé le ${fmtUpdated.format(new Date(data.updatedAt))}`;
+
+        if (data.stats) {
+          statsEl.innerHTML = `
+            <span class="pill bleu">Bleus restants : ${data.stats.bleuRestants ?? '—'}</span>
+            <span class="pill blanc">Blancs restants : ${data.stats.blancRestants ?? '—'}</span>
+            <span class="pill rouge">Rouges restants : ${data.stats.rougeRestants ?? '—'}</span>
+          `;
+        }
+
+        grid.innerHTML = '';
+        data.forecast.forEach(day => {
+          const dt = new Date(day.date + 'T12:00:00');
+          const card = document.createElement('article');
+          card.className = `card ${day.dominant}`;
+          card.innerHTML = `
+            <div class="card-top">
+              <span class="day-name">${fmtDay.format(dt)}</span>
+              <span class="badge ${day.official ? 'official' : ''}">${day.official ? 'Officiel' : 'Prévision'}</span>
+            </div>
+            <div class="date-label">${fmtDate.format(dt)}</div>
+            <div class="color-row">
+              <span class="color-name ${day.dominant}">${day.dominant}</span>
+              <span class="score">${day.confidence} %</span>
+            </div>
+          `;
+          card.addEventListener('mouseenter', e => showTooltip(day, e));
+          card.addEventListener('mouseleave', hideTooltip);
+          card.addEventListener('click', e => { e.stopPropagation(); showTooltip(day, e); });
+          grid.appendChild(card);
+        });
+
+        document.addEventListener('click', hideTooltip);
+      } catch (err) {
+        updatedEl.textContent = 'En attente de la première exécution n8n';
+        grid.innerHTML = `<div class="error">Impossible de charger <code>forecast.json</code>. Lancez le workflow n8n une première fois pour générer les données.</div>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
