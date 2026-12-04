@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T14:14:50.810Z",
+  "updatedAt": "2026-12-04T14:21:01.955Z",
   "stats": {
     "bleuRestants": 217,
     "blancRestants": 33,
@@ -61,11 +61,11 @@
       "date": "2026-12-07",
       "official": false,
       "dominant": "rouge",
-      "confidence": 89,
+      "confidence": 78,
       "probs": {
         "bleu": 1,
-        "blanc": 10,
-        "rouge": 89
+        "blanc": 21,
+        "rouge": 78
       },
       "tempMean": 2.6,
       "tempMin": 0.8,
@@ -78,11 +78,11 @@
       "date": "2026-12-08",
       "official": false,
       "dominant": "rouge",
-      "confidence": 93,
+      "confidence": 87,
       "probs": {
         "bleu": 1,
-        "blanc": 6,
-        "rouge": 93
+        "blanc": 12,
+        "rouge": 87
       },
       "tempMean": 1.6,
       "tempMin": -0.3,
@@ -95,11 +95,11 @@
       "date": "2026-12-09",
       "official": false,
       "dominant": "rouge",
-      "confidence": 80,
+      "confidence": 60,
       "probs": {
         "bleu": 3,
-        "blanc": 17,
-        "rouge": 80
+        "blanc": 37,
+        "rouge": 60
       },
       "tempMean": 3.8,
       "tempMin": 0.9,
@@ -111,12 +111,12 @@
     {
       "date": "2026-12-10",
       "official": false,
-      "dominant": "rouge",
-      "confidence": 52,
+      "dominant": "blanc",
+      "confidence": 68,
       "probs": {
         "bleu": 8,
-        "blanc": 40,
-        "rouge": 52
+        "blanc": 68,
+        "rouge": 24
       },
       "tempMean": 5.4,
       "tempMin": 3.1,
@@ -129,11 +129,11 @@
       "date": "2026-12-11",
       "official": false,
       "dominant": "blanc",
-      "confidence": 54,
+      "confidence": 74,
       "probs": {
         "bleu": 18,
-        "blanc": 54,
-        "rouge": 28
+        "blanc": 74,
+        "rouge": 8
       },
       "tempMean": 7.2,
       "tempMin": 3.2,
