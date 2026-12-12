@@ -1,28 +1,11 @@
 {
-  "updatedAt": "2026-12-11T10:15:01.634Z",
+  "updatedAt": "2026-12-12T10:15:04.035Z",
   "stats": {
     "bleuRestants": 215,
-    "blancRestants": 30,
+    "blancRestants": 29,
     "rougeRestants": 18
   },
   "forecast": [
-    {
-      "date": "2026-12-11",
-      "official": true,
-      "dominant": "blanc",
-      "confidence": 100,
-      "probs": {
-        "bleu": 0,
-        "blanc": 100,
-        "rouge": 0
-      },
-      "tempMean": 9.5,
-      "tempMin": 6.5,
-      "tempMax": 11.3,
-      "peakGw": 68,
-      "rteSource": false,
-      "reason": "Couleur officielle confirmée par RTE."
-    },
     {
       "date": "2026-12-12",
       "official": true,
@@ -33,16 +16,16 @@
         "blanc": 100,
         "rouge": 0
       },
-      "tempMean": 6.1,
-      "tempMin": 3.2,
+      "tempMean": 6.4,
+      "tempMin": 3.3,
       "tempMax": 9.2,
-      "peakGw": 68.8,
+      "peakGw": 68.2,
       "rteSource": false,
-      "reason": "Couleur officielle publiée par RTE pour demain."
+      "reason": "Couleur officielle confirmée par RTE."
     },
     {
       "date": "2026-12-13",
-      "official": false,
+      "official": true,
       "dominant": "bleu",
       "confidence": 100,
       "probs": {
@@ -50,29 +33,29 @@
         "blanc": 0,
         "rouge": 0
       },
-      "tempMean": 8.5,
-      "tempMin": 5.4,
-      "tempMax": 11.3,
-      "peakGw": 70,
+      "tempMean": 9,
+      "tempMin": 6.2,
+      "tempMax": 11.8,
+      "peakGw": 69,
       "rteSource": false,
-      "reason": "Dimanche : jour obligatoirement Bleu selon les règles Tempo."
+      "reason": "Couleur officielle publiée par RTE pour demain."
     },
     {
       "date": "2026-12-14",
       "official": false,
-      "dominant": "blanc",
-      "confidence": 48,
+      "dominant": "bleu",
+      "confidence": 81,
       "probs": {
-        "bleu": 25,
-        "blanc": 48,
-        "rouge": 27
+        "bleu": 81,
+        "blanc": 17,
+        "rouge": 2
       },
-      "tempMean": 9.4,
-      "tempMin": 7.2,
-      "tempMax": 11.8,
-      "peakGw": 73.5,
-      "rteSource": true,
-      "reason": "Prévision RTE 73.5 GW, temp. 9.4 °C, vent 15.1 km/h + pression quota (+0.5 GW, 2 rouge(s) à placer)."
+      "tempMean": 9.1,
+      "tempMin": 6.7,
+      "tempMax": 11.3,
+      "peakGw": 68.8,
+      "rteSource": false,
+      "reason": "Conso estimée 68.8 GW, temp. 9.1 °C, vent 14 km/h + pression quota (+0.5 GW, 2 rouge(s) à placer)."
     },
     {
       "date": "2026-12-15",
@@ -84,12 +67,12 @@
         "blanc": 45,
         "rouge": 35
       },
-      "tempMean": 9.7,
-      "tempMin": 7.5,
-      "tempMax": 12.1,
+      "tempMean": 9.2,
+      "tempMin": 7.3,
+      "tempMax": 11.7,
       "peakGw": 72.5,
       "rteSource": true,
-      "reason": "Prévision RTE 72.5 GW, temp. 9.7 °C, vent 9.8 km/h + pression quota (+0.6 GW, 2 rouge(s) à placer)."
+      "reason": "Prévision RTE 72.5 GW, temp. 9.2 °C, vent 9.1 km/h + pression quota (+0.6 GW, 2 rouge(s) à placer)."
     },
     {
       "date": "2026-12-16",
@@ -101,12 +84,12 @@
         "blanc": 42,
         "rouge": 40
       },
-      "tempMean": 9.4,
-      "tempMin": 7,
-      "tempMax": 11.8,
+      "tempMean": 8.6,
+      "tempMin": 6.1,
+      "tempMax": 11.4,
       "peakGw": 74.2,
       "rteSource": true,
-      "reason": "Prévision RTE 74.2 GW, temp. 9.4 °C, vent 17.4 km/h + pression quota (+0.7 GW, 2 rouge(s) à placer)."
+      "reason": "Prévision RTE 74.2 GW, temp. 8.6 °C, vent 13.9 km/h + pression quota (+0.7 GW, 2 rouge(s) à placer)."
     },
     {
       "date": "2026-12-17",
@@ -118,12 +101,12 @@
         "blanc": 44,
         "rouge": 24
       },
-      "tempMean": 8.9,
-      "tempMin": 6.5,
-      "tempMax": 10.5,
+      "tempMean": 9,
+      "tempMin": 7.2,
+      "tempMax": 11.3,
       "peakGw": 72.9,
       "rteSource": true,
-      "reason": "Prévision RTE 72.9 GW, temp. 8.9 °C, vent 13.5 km/h + pression quota (+0.9 GW, 2 rouge(s) à placer)."
+      "reason": "Prévision RTE 72.9 GW, temp. 9 °C, vent 13.2 km/h + pression quota (+0.9 GW, 2 rouge(s) à placer)."
     },
     {
       "date": "2026-12-18",
@@ -135,12 +118,12 @@
         "blanc": 23,
         "rouge": 5
       },
-      "tempMean": 7.5,
-      "tempMin": 5,
-      "tempMax": 10.2,
+      "tempMean": 8.8,
+      "tempMin": 6.9,
+      "tempMax": 10.9,
       "peakGw": 69.8,
       "rteSource": true,
-      "reason": "Prévision RTE 69.8 GW, temp. 7.5 °C, vent 23.1 km/h + pression quota (+1.2 GW, 2 rouge(s) à placer)."
+      "reason": "Prévision RTE 69.8 GW, temp. 8.8 °C, vent 14.4 km/h + pression quota (+1.2 GW, 2 rouge(s) à placer)."
     },
     {
       "date": "2026-12-19",
@@ -152,12 +135,12 @@
         "blanc": 1,
         "rouge": 0
       },
-      "tempMean": 9,
-      "tempMin": 6.4,
-      "tempMax": 11.4,
+      "tempMean": 8.3,
+      "tempMin": 5.3,
+      "tempMax": 10.1,
       "peakGw": 63.1,
       "rteSource": true,
-      "reason": "Samedi (Rouge impossible). Conso nette estimée 63.1 GW, temp. 9 °C."
+      "reason": "Samedi (Rouge impossible). Conso nette estimée 63.1 GW, temp. 8.3 °C."
     },
     {
       "date": "2026-12-20",
@@ -169,12 +152,29 @@
         "blanc": 0,
         "rouge": 0
       },
-      "tempMean": 7.2,
-      "tempMin": 5.1,
-      "tempMax": 9.4,
+      "tempMean": 6.8,
+      "tempMin": 4.4,
+      "tempMax": 9.1,
       "peakGw": 64.4,
       "rteSource": true,
       "reason": "Dimanche : jour obligatoirement Bleu selon les règles Tempo."
+    },
+    {
+      "date": "2026-12-21",
+      "official": false,
+      "dominant": "bleu",
+      "confidence": 58,
+      "probs": {
+        "bleu": 58,
+        "blanc": 29,
+        "rouge": 13
+      },
+      "tempMean": 5.6,
+      "tempMin": 3.4,
+      "tempMax": 7.9,
+      "peakGw": 70.9,
+      "rteSource": true,
+      "reason": "Prévision RTE 70.9 GW, temp. 5.6 °C, vent 14.1 km/h + pression quota (+1.7 GW, 2 rouge(s) à placer)."
     }
   ]
 }
