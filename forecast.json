@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T13:55:45.982Z",
+  "updatedAt": "2026-12-14T14:00:15.994Z",
   "modelVersion": "V2.2",
   "stats": {
     "bleuRestants": 214,
@@ -147,10 +147,10 @@
       "date": "2026-12-22",
       "official": false,
       "dominant": "bleu",
-      "confidence": 58,
+      "confidence": 53,
       "probs": {
-        "bleu": 58,
-        "blanc": 28,
+        "bleu": 53,
+        "blanc": 33,
         "rouge": 14
       },
       "tempMean": 5.7,
@@ -163,11 +163,11 @@
     {
       "date": "2026-12-23",
       "official": false,
-      "dominant": "bleu",
-      "confidence": 54,
+      "dominant": "blanc",
+      "confidence": 36,
       "probs": {
-        "bleu": 54,
-        "blanc": 12,
+        "bleu": 30,
+        "blanc": 36,
         "rouge": 34
       },
       "tempMean": 5,
