@@ -1,5 +1,6 @@
 {
-  "updatedAt": "2026-12-14T10:15:01.663Z",
+  "updatedAt": "2026-12-14T13:55:45.982Z",
+  "modelVersion": "V2.2",
   "stats": {
     "bleuRestants": 214,
     "blancRestants": 28,
@@ -16,10 +17,10 @@
         "blanc": 100,
         "rouge": 0
       },
-      "tempMean": 10,
-      "tempMin": 8,
-      "tempMax": 12.3,
-      "peakGw": 67,
+      "tempMean": 10.1,
+      "tempMin": 7.9,
+      "tempMax": 12.6,
+      "peakGw": 66.8,
       "rteSource": false,
       "reason": "Couleur officielle confirmée par RTE."
     },
@@ -33,10 +34,10 @@
         "blanc": 100,
         "rouge": 0
       },
-      "tempMean": 9.3,
-      "tempMin": 7.5,
-      "tempMax": 11,
-      "peakGw": 68.4,
+      "tempMean": 9.4,
+      "tempMin": 7.4,
+      "tempMax": 11.7,
+      "peakGw": 68.2,
       "rteSource": false,
       "reason": "Couleur officielle publiée par RTE pour demain."
     },
@@ -44,35 +45,35 @@
       "date": "2026-12-16",
       "official": false,
       "dominant": "bleu",
-      "confidence": 70,
+      "confidence": 72,
       "probs": {
-        "bleu": 70,
+        "bleu": 72,
         "blanc": 26,
-        "rouge": 4
+        "rouge": 2
       },
-      "tempMean": 8.5,
-      "tempMin": 5.9,
+      "tempMean": 8.6,
+      "tempMin": 6.2,
       "tempMax": 11.3,
-      "peakGw": 70,
+      "peakGw": 69.8,
       "rteSource": false,
-      "reason": "Conso estimée 70 GW, temp. 8.5 °C, vent 18.9 km/h + pression quota (+0.7 GW, 2 rouge(s) à placer)."
+      "reason": "Conso estimée 69.8 GW, temp. 8.6 °C, vent 18.4 km/h + pression quota (+0.7 GW, 2 rouge(s) à placer)."
     },
     {
       "date": "2026-12-17",
       "official": false,
       "dominant": "blanc",
-      "confidence": 44,
+      "confidence": 50,
       "probs": {
-        "bleu": 32,
-        "blanc": 44,
-        "rouge": 24
+        "bleu": 31,
+        "blanc": 50,
+        "rouge": 19
       },
-      "tempMean": 9,
-      "tempMin": 7.4,
-      "tempMax": 10.9,
+      "tempMean": 9.2,
+      "tempMin": 7.3,
+      "tempMax": 11.1,
       "peakGw": 72.9,
       "rteSource": true,
-      "reason": "Prévision RTE 72.9 GW, temp. 9 °C, vent 16.5 km/h + pression quota (+0.9 GW, 2 rouge(s) à placer)."
+      "reason": "Prévision RTE 72.9 GW, temp. 9.2 °C, vent 16.9 km/h + pression quota (+0.9 GW, 2 rouge(s) à placer)."
     },
     {
       "date": "2026-12-18",
@@ -81,15 +82,15 @@
       "confidence": 72,
       "probs": {
         "bleu": 72,
-        "blanc": 23,
-        "rouge": 5
+        "blanc": 25,
+        "rouge": 3
       },
-      "tempMean": 8.7,
-      "tempMin": 6.7,
-      "tempMax": 10.6,
+      "tempMean": 8.9,
+      "tempMin": 7,
+      "tempMax": 10.7,
       "peakGw": 69.8,
       "rteSource": true,
-      "reason": "Prévision RTE 69.8 GW, temp. 8.7 °C, vent 16.9 km/h + pression quota (+1.2 GW, 2 rouge(s) à placer)."
+      "reason": "Prévision RTE 69.8 GW, temp. 8.9 °C, vent 16.5 km/h + pression quota (+1.2 GW, 2 rouge(s) à placer)."
     },
     {
       "date": "2026-12-19",
@@ -101,12 +102,12 @@
         "blanc": 1,
         "rouge": 0
       },
-      "tempMean": 8.7,
-      "tempMin": 6.5,
-      "tempMax": 11.1,
+      "tempMean": 8.9,
+      "tempMin": 6.6,
+      "tempMax": 11.2,
       "peakGw": 63.1,
       "rteSource": true,
-      "reason": "Samedi (Rouge impossible). Conso nette estimée 63.1 GW, temp. 8.7 °C."
+      "reason": "Samedi (Rouge impossible). Conso nette estimée 63.1 GW, temp. 8.9 °C."
     },
     {
       "date": "2026-12-20",
@@ -120,7 +121,7 @@
       },
       "tempMean": 8.8,
       "tempMin": 6.5,
-      "tempMax": 10.5,
+      "tempMax": 10.4,
       "peakGw": 64.4,
       "rteSource": true,
       "reason": "Dimanche : jour obligatoirement Bleu selon les règles Tempo."
@@ -129,11 +130,11 @@
       "date": "2026-12-21",
       "official": false,
       "dominant": "bleu",
-      "confidence": 58,
+      "confidence": 59,
       "probs": {
-        "bleu": 58,
-        "blanc": 29,
-        "rouge": 13
+        "bleu": 59,
+        "blanc": 32,
+        "rouge": 9
       },
       "tempMean": 6.8,
       "tempMin": 5.2,
@@ -149,8 +150,8 @@
       "confidence": 58,
       "probs": {
         "bleu": 58,
-        "blanc": 23,
-        "rouge": 19
+        "blanc": 28,
+        "rouge": 14
       },
       "tempMean": 5.7,
       "tempMin": 3.9,
@@ -166,8 +167,8 @@
       "confidence": 54,
       "probs": {
         "bleu": 54,
-        "blanc": 4,
-        "rouge": 42
+        "blanc": 12,
+        "rouge": 34
       },
       "tempMean": 5,
       "tempMin": 2,
