@@ -1,29 +1,12 @@
 {
-  "updatedAt": "2026-12-20T10:15:01.695Z",
+  "updatedAt": "2026-12-21T10:15:04.724Z",
   "modelVersion": "V2.2",
   "stats": {
     "bleuRestants": 211,
-    "blancRestants": 25,
+    "blancRestants": 24,
     "rougeRestants": 18
   },
   "forecast": [
-    {
-      "date": "2026-12-20",
-      "official": true,
-      "dominant": "bleu",
-      "confidence": 100,
-      "probs": {
-        "bleu": 100,
-        "blanc": 0,
-        "rouge": 0
-      },
-      "tempMean": 9.2,
-      "tempMin": 7.9,
-      "tempMax": 10.6,
-      "peakGw": 68.6,
-      "rteSource": false,
-      "reason": "Couleur officielle confirmée par RTE."
-    },
     {
       "date": "2026-12-21",
       "official": true,
@@ -35,45 +18,45 @@
         "rouge": 0
       },
       "tempMean": 8.6,
-      "tempMin": 7,
+      "tempMin": 6.9,
       "tempMax": 10.3,
       "peakGw": 69.8,
       "rteSource": false,
-      "reason": "Couleur officielle publiée par RTE pour demain."
+      "reason": "Couleur officielle confirmée par RTE."
     },
     {
       "date": "2026-12-22",
-      "official": false,
-      "dominant": "bleu",
-      "confidence": 85,
+      "official": true,
+      "dominant": "rouge",
+      "confidence": 100,
       "probs": {
-        "bleu": 85,
-        "blanc": 13,
-        "rouge": 2
+        "bleu": 0,
+        "blanc": 0,
+        "rouge": 100
       },
-      "tempMean": 7,
-      "tempMin": 4.8,
-      "tempMax": 8.9,
-      "peakGw": 68,
+      "tempMean": 7.6,
+      "tempMin": 5.6,
+      "tempMax": 9.3,
+      "peakGw": 66.8,
       "rteSource": false,
-      "reason": "Conso estimée 68 GW (abattement Noël), temp. 7 °C, vent 16.7 km/h + pression quota (+2.4 GW, 2 rouge(s) à placer)."
+      "reason": "Couleur officielle publiée par RTE pour demain."
     },
     {
       "date": "2026-12-23",
       "official": false,
       "dominant": "bleu",
-      "confidence": 59,
+      "confidence": 87,
       "probs": {
-        "bleu": 59,
-        "blanc": 30,
-        "rouge": 11
+        "bleu": 87,
+        "blanc": 12,
+        "rouge": 1
       },
-      "tempMean": 6.5,
-      "tempMin": 3.8,
-      "tempMax": 9.5,
-      "peakGw": 69,
-      "rteSource": true,
-      "reason": "Prévision RTE 69 GW, temp. 6.5 °C, vent 13.6 km/h + pression quota (+3.8 GW, 2 rouge(s) à placer)."
+      "tempMean": 7,
+      "tempMin": 4.6,
+      "tempMax": 9.6,
+      "peakGw": 68,
+      "rteSource": false,
+      "reason": "Conso estimée 68 GW (abattement Noël), temp. 7 °C, vent 14 km/h + pression quota (+0.9 GW, 1 rouge(s) à placer)."
     },
     {
       "date": "2026-12-24",
@@ -85,12 +68,12 @@
         "blanc": 4,
         "rouge": 0
       },
-      "tempMean": 8.1,
-      "tempMin": 5.4,
+      "tempMean": 8.3,
+      "tempMin": 5.8,
       "tempMax": 11.6,
       "peakGw": 65.8,
       "rteSource": true,
-      "reason": "Veille de fête (24/31 déc.) exclue des jours Rouges depuis 2026. Temp. 8.1 °C."
+      "reason": "Veille de fête (24/31 déc.) exclue des jours Rouges depuis 2026. Temp. 8.3 °C."
     },
     {
       "date": "2026-12-25",
@@ -102,12 +85,12 @@
         "blanc": 0,
         "rouge": 0
       },
-      "tempMean": 9.3,
-      "tempMin": 7.2,
-      "tempMax": 12.1,
+      "tempMean": 9,
+      "tempMin": 6.6,
+      "tempMax": 11.9,
       "peakGw": 58.1,
       "rteSource": true,
-      "reason": "Jour férié (Rouge impossible). Température nationale prévue : 9.3 °C."
+      "reason": "Jour férié (Rouge impossible). Température nationale prévue : 9 °C."
     },
     {
       "date": "2026-12-26",
@@ -119,12 +102,12 @@
         "blanc": 0,
         "rouge": 0
       },
-      "tempMean": 8.3,
-      "tempMin": 5.6,
-      "tempMax": 11,
+      "tempMean": 9.8,
+      "tempMin": 7.2,
+      "tempMax": 11.9,
       "peakGw": 61.3,
       "rteSource": true,
-      "reason": "Samedi (Rouge impossible). Conso nette estimée 61.3 GW, temp. 8.3 °C."
+      "reason": "Samedi (Rouge impossible). Conso nette estimée 61.3 GW, temp. 9.8 °C."
     },
     {
       "date": "2026-12-27",
@@ -136,9 +119,9 @@
         "blanc": 0,
         "rouge": 0
       },
-      "tempMean": 7.5,
-      "tempMin": 5.2,
-      "tempMax": 9.9,
+      "tempMean": 7.8,
+      "tempMin": 5.3,
+      "tempMax": 10.5,
       "peakGw": 61,
       "rteSource": true,
       "reason": "Dimanche : jour obligatoirement Bleu selon les règles Tempo."
@@ -147,21 +130,38 @@
       "date": "2026-12-28",
       "official": false,
       "dominant": "bleu",
-      "confidence": 73,
+      "confidence": 98,
       "probs": {
-        "bleu": 73,
-        "blanc": 22,
-        "rouge": 5
+        "bleu": 98,
+        "blanc": 2,
+        "rouge": 0
       },
-      "tempMean": 8.2,
-      "tempMin": 5.9,
-      "tempMax": 10.3,
+      "tempMean": 7.7,
+      "tempMin": 5,
+      "tempMax": 10.5,
       "peakGw": 65,
       "rteSource": true,
-      "reason": "Prévision RTE 65 GW, temp. 8.2 °C, vent 13.5 km/h + pression quota (+6.7 GW, 2 rouge(s) à placer)."
+      "reason": "Prévision RTE 65 GW, temp. 7.7 °C, vent 15.9 km/h + pression quota (+1.7 GW, 1 rouge(s) à placer)."
     },
     {
       "date": "2026-12-29",
+      "official": false,
+      "dominant": "bleu",
+      "confidence": 92,
+      "probs": {
+        "bleu": 92,
+        "blanc": 7,
+        "rouge": 1
+      },
+      "tempMean": 8.5,
+      "tempMin": 5.5,
+      "tempMax": 10.9,
+      "peakGw": 65.2,
+      "rteSource": true,
+      "reason": "Prévision RTE 65.2 GW, temp. 8.5 °C, vent 20.7 km/h + pression quota (+3.8 GW, 1 rouge(s) à placer)."
+    },
+    {
+      "date": "2026-12-30",
       "official": false,
       "dominant": "rouge",
       "confidence": 94,
@@ -170,12 +170,12 @@
         "blanc": 3,
         "rouge": 94
       },
-      "tempMean": 7.3,
-      "tempMin": 4.4,
-      "tempMax": 9.7,
+      "tempMean": 6.3,
+      "tempMin": 3.8,
+      "tempMax": 8.7,
       "peakGw": 65.2,
       "rteSource": true,
-      "reason": "Prévision RTE 65.2 GW, temp. 7.3 °C, vent 12.7 km/h + pression quota (+15 GW, 2 rouge(s) à placer)."
+      "reason": "Prévision RTE 65.2 GW, temp. 6.3 °C, vent 20.4 km/h + pression quota (+15 GW, 1 rouge(s) à placer)."
     }
   ]
 }
